@@ -22,7 +22,10 @@
     }
 
     .pole {
-      width: 100%;
+      /* mieści się w szerokości i w wysokości ekranu (minus 2 × 10px), maks. 1440px */
+      width: min(100%, 1440px, (100vh - 20px) * 1.5);
+      width: min(100%, 1440px, (100svh - 20px) * 1.5);
+      margin: 0 auto;
       aspect-ratio: 3 / 2;          /* 1440 × 960 */
       background: var(--pole);
       display: grid;
