@@ -5,7 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Galeria</title>
   <style>
-       :root { color-scheme: light; --tlo: #ffffff; --pole: #e4e6e8; --tekst: #4a4f55; }
+    @font-face {
+      font-family: "KaTeX Main";
+      src: url("fonts/KaTeX_Main-Regular.woff2") format("woff2");
+      font-display: swap;
+    }
+    :root { color-scheme: light; --tlo: #ffffff; --pole: #e4e6e8; --tekst: #4a4f55; --pasek: 56px; }
+    html { scroll-padding-top: var(--pasek); }
+    .pasek {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      height: var(--pasek);
+      display: flex;
+      align-items: center;
+      padding: 0 10px;
+      background: #ffffff;
+      color: #000000;
+      font-family: "KaTeX Main", serif;
+      font-size: 1.5rem;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: var(--tlo); color: var(--tekst); font-family: system-ui, sans-serif; }
 
@@ -20,8 +39,8 @@
 
     .pole {
       /* mieści się w szerokości i w wysokości ekranu (minus 2 × 10px), maks. 1440px */
-      width: min(100%, 1440px, (100vh - 20px) * 1.5);
-      width: min(100%, 1440px, (100svh - 20px) * 1.5);
+      width: min(100%, 1440px, (100vh - var(--pasek) - 20px) * 1.5);
+      width: min(100%, 1440px, (100svh - var(--pasek) - 20px) * 1.5);
       margin: 0 auto;
       aspect-ratio: 3 / 2;          /* 1440 × 960 */
       background: var(--pole);
@@ -39,6 +58,7 @@
   </style>
 </head>
 <body>
+  <header class="pasek">Krzysztof Gil</header>
   <main class="galeria">
     <div class="pole"><img src="fotografie/DSC02151.JPG" alt="Tukan na linie" width="1440" height="960"></div>
     <div class="pole"><img src="fotografie/DSC02167(1).JPG" alt="Szympans patrzący w górę" width="1440" height="960" loading="lazy"></div>
