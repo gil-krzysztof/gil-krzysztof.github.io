@@ -6,8 +6,8 @@
   <title>Galeria</title>
   <style>
     @font-face {
-      font-family: "KaTeX Main";
-      src: url("fonts/KaTeX_Main-Regular.woff2") format("woff2");
+      font-family: "Latin Modern";
+      src: url("fonts/LM-regular.woff2") format("woff2");
       font-display: swap;
     }
     :root { color-scheme: light; --tlo: #ffffff; --pole: #e4e6e8; --tekst: #4a4f55; --pasek: 56px; }
@@ -22,8 +22,20 @@
       padding: 0 10px;
       background: #ffffff;
       color: #000000;
-      font-family: "KaTeX Main", serif;
-      font-size: 1.2rem;
+      font-family: "Latin Modern", serif;
+      font-size: 1.5rem;
+    }
+    .srodek {
+      position: absolute;           /* środek całego paska, niezależnie od nazwiska */
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 32px;
+      color: #6b6f74;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {     /* telefon: napisy po prawej, żeby nie nachodziły */
+      .srodek { position: static; transform: none; margin-left: auto; gap: 14px; font-size: 1rem; }
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: var(--tlo); color: var(--tekst); font-family: system-ui, sans-serif; }
@@ -58,7 +70,13 @@
   </style>
 </head>
 <body>
-  <header class="pasek">Krzysztof Gil</header>
+  <header class="pasek">
+    <span>Krzysztof Gil</span>
+    <div class="srodek">
+      <span>Zwierzęta</span>
+      <span lang="it">l’Italia</span>
+    </div>
+  </header>
   <main class="galeria">
     <div class="pole"><img src="fotografie/DSC02151.JPG" alt="Tukan na linie" width="1440" height="960"></div>
     <div class="pole"><img src="fotografie/DSC02167(1).JPG" alt="Szympans patrzący w górę" width="1440" height="960" loading="lazy"></div>
