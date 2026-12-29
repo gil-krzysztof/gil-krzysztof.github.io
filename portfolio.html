@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krzysztof Gil: fotografia</title>
+  <style>
+    :root { color-scheme: light dark; --tlo: #fff; --tekst: #17191b; --cichy: #62676d; }
+    @media (prefers-color-scheme: dark) {
+      :root { --tlo: #0f1011; --tekst: #eceeef; --cichy: #989ea4; }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--tlo); color: var(--tekst); font: 1rem/1.6 system-ui, sans-serif; padding: 10px; }
+    header, main, footer { max-width: 1440px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px; padding: 30px 0; }
+    h1 { font-size: 1.6rem; font-weight: 500; }
+    a { color: inherit; text-underline-offset: 4px; }
+    nav a { margin-left: 20px; text-decoration: none; color: var(--cichy); }
+    nav a:hover, nav a:focus-visible { color: var(--tekst); text-decoration: underline; }
+    main { display: flex; flex-direction: column; gap: 10px; }
+    .pole {
+      width: min(100%, (100vh - 20px) * 1.5);
+      width: min(100%, (100svh - 20px) * 1.5);
+      aspect-ratio: 3 / 2;
+      margin: 0 auto;
+      scroll-margin-top: 10px;
+    }
+    .pole img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    footer { padding: 60px 0 40px; color: var(--cichy); }
+    footer h2 { font-size: 1rem; font-weight: 500; color: var(--tekst); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Krzysztof Gil</h1>
+    <nav>
+      <a href="#zdjecia">Zdjęcia</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </header>
+
+  <main id="zdjecia">
+    <div class="pole"><img src="fotografie/DSC02151.JPG" alt="Tukan na linie" width="1440" height="960"></div>
+    <div class="pole"><img src="fotografie/DSC02167_1_.JPG" alt="Szympans patrzący w górę" width="1440" height="960" loading="lazy"></div>
+    <div class="pole"><img src="fotografie/DSC02192.JPG" alt="Jaszczurka na konarze" width="1440" height="960" loading="lazy"></div>
+    <div class="pole"><img src="fotografie/DSC02198_1_.JPG" style="object-position: right" alt="Głowa żółtej anakondy" width="1440" height="960" loading="lazy"></div>
+    <div class="pole"><img src="fotografie/DSC02209_1_.JPG" alt="Zielona żaba na łodydze" width="1440" height="960" loading="lazy"></div>
+    <div class="pole"><img src="fotografie/DSC02225.JPG" alt="Czarna małpka leżąca na konarze" width="1440" height="960" loading="lazy"></div>
+    <div class="pole"><img src="fotografie/DSC02143.JPG" alt="Sokolik na gałęzi" width="1440" height="960" loading="lazy"></div>
+  </main>
+
+  <footer id="kontakt">
+    <h2>Kontakt</h2>
+    <p>Fotografuję zwierzęta z bliska. Napisz: <a href="mailto:twoj@email.pl">twoj@email.pl</a></p>
+  </footer>
+</body>
+</html>
