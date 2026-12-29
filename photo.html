@@ -12,18 +12,51 @@
     }
     :root { color-scheme: light; --tlo: #ffffff; --pole: #e4e6e8; --tekst: #4a4f55; --pasek: 56px; }
     html { scroll-padding-top: var(--pasek); }
+    .pasek.widoczny { opacity: 1; visibility: visible; }
+
+    /* ekran startowy; --p (0 → 1) to postęp przewijania, ustawia go skrypt */
+    :root {
+      --p: 0;
+      --vw: 100vw;
+      --w: min(var(--vw) - 20px, 1440px, (100svh - var(--pasek) - 20px) * 1.5);  /* rozmiar końcowy */
+      --w0: min(var(--w), var(--vw) * 0.44, 80svh);                             /* rozmiar na start */
+    }
+    .start { height: 200svh; }
+    .scena { position: sticky; top: 0; height: 100svh; }
+    .hero {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(var(--w0) + (var(--w) - var(--w0)) * var(--p));
+      aspect-ratio: 3 / 2;
+      top: calc((100svh - var(--w0) / 1.5) * 0.42 * (1 - var(--p)) + var(--pasek) * var(--p));
+    }
+    .hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tytul {
+      position: absolute;
+      left: 0; right: 0; bottom: 4svh;
+      text-align: center;
+      font-family: "Latin Modern", serif;
+      color: #000000;
+      opacity: calc(1 - var(--p) * 1.8);     /* znika w trakcie powiększania */
+    }
+    .tytul h1 { font-size: clamp(2rem, 5vw, 4rem); font-weight: 400; line-height: 1.1; }
+    .tytul p { font-size: 1.2rem; color: #6b6f74; }
     .pasek {
-      position: sticky;
-      top: 0;
-      z-index: 1;
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 2;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .35s, visibility .35s;
       height: var(--pasek);
       display: flex;
       align-items: center;
-      padding: 10px 20px;
+      padding: 0 10px 0 24px;
       background: #ffffff;
       color: #000000;
       font-family: "Latin Modern", serif;
-      font-size: 1.2rem;
+      font-size: 1.5rem;
     }
     .srodek {
       position: absolute;           /* środek całego paska, niezależnie od nazwiska */
@@ -34,7 +67,8 @@
       color: #6b6f74;
       white-space: nowrap;
     }
-    @media (max-width: 560px) {     /* telefon: napisy po prawej, żeby nie nachodziły */
+    @media (max-width: 560px) {
+      :root { --w0: min(var(--w), var(--vw) * 0.72); }     /* telefon: napisy po prawej, żeby nie nachodziły */
       .srodek { position: static; transform: none; margin-left: auto; gap: 14px; font-size: 1.2rem; }
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -46,6 +80,9 @@
       gap: 10px;                    /* odstęp między zdjęciami */
       max-width: 1460px;            /* 1440px + 2 × 10px */
       margin: 0 auto;
+      /* dosuwa galerię 10px pod powiększone zdjęcie */
+      margin-top: calc(var(--pasek) + var(--w) / 1.5 + 10px - 100svh);
+      position: relative;
       padding: 0 10px;              /* bez odstępu nad pierwszym zdjęciem */
     }
 
@@ -77,8 +114,16 @@
       <span lang="it">l’Italia</span>
     </div>
   </header>
+  <section class="start">
+    <div class="scena">
+      <div class="hero"><img src="fotografie/DSC02198(1).JPG" style="object-position: right" alt="Głowa żółtej anakondy" width="1440" height="960"></div>
+      <div class="tytul">
+        <h1>Krzysztof Gil</h1>
+        <p>Fotografia</p>
+      </div>
+    </div>
+  </section>
   <main class="galeria">
-    <div class="pole"><img src="fotografie/DSC02198(1).JPG" style="object-position: right" alt="Głowa żółtej anakondy" width="1440" height="960" loading="lazy"></div>
     <div class="pole"><img src="fotografie/DSC02151.JPG" alt="Tukan na linie" width="1440" height="960"></div>
     <div class="pole"><img src="fotografie/DSC02167(1).JPG" alt="Szympans patrzący w górę" width="1440" height="960" loading="lazy"></div>
     <div class="pole"><img src="fotografie/DSC02192.JPG" alt="Jaszczurka na konarze" width="1440" height="960" loading="lazy"></div>
@@ -91,5 +136,21 @@
     <div class="pole"><img src="fotografie/DSC02347.JPG" alt="Flaming czyszczący pióra" width="1440" height="960" loading="lazy"></div>
     <div class="pole"><img src="fotografie/DSC02256.JPG" alt="Dwie antylopy bongo na trawie" width="1440" height="960" loading="lazy"></div>
   </main>
+  <script>
+    const root = document.documentElement;
+    const start = document.querySelector(".start");
+    const scena = document.querySelector(".scena");
+    const pasek = document.querySelector(".pasek");
+    function odswiez() {
+      const droga = start.offsetHeight - scena.offsetHeight;   // tyle przewijania trwa powiększanie
+      const p = Math.min(Math.max(window.scrollY / droga, 0), 1);
+      root.style.setProperty("--vw", root.clientWidth + "px");
+      root.style.setProperty("--p", p);
+      pasek.classList.toggle("widoczny", p > 0.99);
+    }
+    addEventListener("scroll", odswiez, { passive: true });
+    addEventListener("resize", odswiez);
+    odswiez();
+  </script>
 </body>
 </html>
